@@ -22,4 +22,4 @@ class SentimentAnalysis(db.Model):
             'sentiment': self.sentiment,
             'confidence': self.confidence,
             'timestamp': self.timestamp.strftime('%Y-%m-%d %H:%M:%S')
-        }
+        } 
