@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>📜 History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>📜 Sentiment History</h2>
+
+
+        {% if data %}
+        <table>
+            <thead>
+                <tr>
+
+                    <th>Review</th>
+                    <th>Sentiment</th>
+                    <th>Confidence (%)</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in data %}
+                <tr>
+                    <td>{{ item.review_text }}</td>
+                    <td>{{ item.sentiment }}</td>
+                    <td>{{ item.confidence }}</td>
+                    <td>{{ item.timestamp.strftime('%d-%m-%Y %I:%M %p') }}</td>
+                    <td>
+                        <a href="/delete/{{ item.id }}" class="btn-delete"
+                            onclick="return confirm('Are you sure to delete this record?')">
+                            ❌ Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="table-footer">
+            <a href="/delete_all" class="btn-delete-all" onclick="return confirm('Delete ALL history?')">
+                🧹 Delete All
+            </a>
+        </div>
+        
+        {% else %}
+        <p>No history available.</p>
+        {% endif %}
+
+        <br>
+        <a href="/">⬅ Back to Home</a>
+    </div>
+
+</body>
+
+</html>
