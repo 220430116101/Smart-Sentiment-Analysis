@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background: #0b1120;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        .container {
+            width: 500px;
+            margin: 50px auto;
+        }
+
+        canvas {
+            background: #111c2e;
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        a {
+            color: #60a5fa;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📊 Sentiment Dashboard</h1>
+
+<div class="container">
+    <canvas id="chart"></canvas>
+</div>
+
+<a href="/">⬅ Back</a>
+
+<script>
+const ctx = document.getElementById('chart');
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['Positive', 'Negative', 'Uncertain'],
+        datasets: [{
+            data: [{{ positive }}, {{ negative }}, {{ uncertain }}],
+            backgroundColor: ['#10b981', '#f43f5e', '#facc15']
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
